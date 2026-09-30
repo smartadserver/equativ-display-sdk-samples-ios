@@ -39,30 +39,28 @@ class MainViewController: UITableViewController {
     private func requestTrackingAuthorization() {
         // Starting with iOS 14, you must ask the user for consent before being able to track it.
         // If you do not ask consent (or if the user decline), the SDK will not use the device IDFA.
-        if #available(iOS 14.0, *) {
-            // Check if the tracking authorization status is not determined…
-            if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
-                
-                // Ask the user for tracking permission.
-                //
-                // Note: In order to get a good user experience, choose the right time to display
-                // this authorization request, and customize the autorization request description
-                // in the app 'Info.plist' file.
-                ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
-                    if status == .authorized {
-                        print("[ATT] The tracking authorization has been granted by the user!")
-                        
-                        // The tracking authorization has been granted!
-                        // The SDK will be able to use the device IDFA during ad calls.
-                    } else {
-                        print("[ATT] The tracking authorization is not granted!")
-                        
-                        // The tracking authorization has not been granted!
-                        // The SDK will not track the user.
-                    }
-                })
-                
-            }
+        // Check if the tracking authorization status is not determined…
+        if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
+            
+            // Ask the user for tracking permission.
+            //
+            // Note: In order to get a good user experience, choose the right time to display
+            // this authorization request, and customize the autorization request description
+            // in the app 'Info.plist' file.
+            ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
+                if status == .authorized {
+                    print("[ATT] The tracking authorization has been granted by the user!")
+                    
+                    // The tracking authorization has been granted!
+                    // The SDK will be able to use the device IDFA during ad calls.
+                } else {
+                    print("[ATT] The tracking authorization is not granted!")
+                    
+                    // The tracking authorization has not been granted!
+                    // The SDK will not track the user.
+                }
+            })
+            
         }
     }
     

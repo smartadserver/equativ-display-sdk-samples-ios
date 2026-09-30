@@ -7,8 +7,8 @@ Those samples are dedicated to the new _Equativ Display SDK **v8.0**_.
 ## Requirements
 
 * An _Equativ_ account
-* _Xcode 15.0_ or higher
-* _iOS 13.0_ or higher
+* _Xcode 27.0_ or higher
+* _iOS 17.6_ or higher
 * Swift Package Manager
 
 ## Installation

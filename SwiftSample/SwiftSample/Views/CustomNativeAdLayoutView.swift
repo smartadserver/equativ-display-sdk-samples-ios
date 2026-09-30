@@ -100,10 +100,8 @@ class CustomNativeAdLayoutView : UIView {
         customLayoutLabelBottom.font = Constants.customLabelFont
         customLayoutLabelBottom.textAlignment = .center
         
-        if #available(iOS 15.0, *) {
-            callToActionButton.configuration = .borderedProminent()
-        }
-        
+        callToActionButton.configuration = .borderedProminent()
+
         // Configuring view layout
         titleVerticalStackView.axis = .vertical
         titleVerticalStackView.spacing = Constants.titleStackSpacing
